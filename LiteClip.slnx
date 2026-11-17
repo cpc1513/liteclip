@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LiteClip.App/LiteClip.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LiteClip.Tests/LiteClip.Tests.csproj" />
+  </Folder>
+</Solution>

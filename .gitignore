@@ -1,0 +1,42 @@
+# Build output
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo
+TestResults/
+publish/
+dist/
+
+# Editor and temporary directories
+.vscode/
+.screenshots/
+node_modules/
+
+# Local database (runtime data belongs in %LOCALAPPDATA%\LiteClip)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-journal
+
+# Image cache and temporary files
+images/
+*.png.tmp
+*.tmp
+
+# Logs
+logs/
+*.log
+
+# Secrets and local configuration
+.env
+*.env
+appsettings*.json
+secrets.json
+*.pfx
+*.snk
+
+# Personal test data
+testdata/

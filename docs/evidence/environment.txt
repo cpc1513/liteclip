@@ -1,0 +1,7 @@
+日期: 2026-11-17 23:03:16
+OS: Microsoft Windows 11 家庭版 中文版 10.0.26200
+架构: AMD64
+dotnet:
+10.0.300
+SDK:
+10.0.300 [C:\Program Files\dotnet\sdk]

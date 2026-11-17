@@ -1,0 +1,352 @@
+<Window x:Class="LiteClip.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:LiteClip.App.ViewModels"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="轻剪 LiteClip"
+        Height="680"
+        Width="960"
+        MinHeight="500"
+        MinWidth="720"
+        Icon="Assets/liteclip.ico"
+        Background="{StaticResource PageBackgroundBrush}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="64"
+                            CornerRadius="0"
+                            GlassFrameThickness="0"
+                            ResizeBorderThickness="6"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:RecordItemViewModel}">
+            <Border Style="{StaticResource RecordCardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Width="96"
+                            Height="96"
+                            Margin="0,0,14,0"
+                            Background="#F5F6F8"
+                            BorderBrush="{StaticResource DividerBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Visibility="{Binding IsImage, Converter={StaticResource BoolToVisibility}}">
+                        <Grid Margin="2">
+                            <Image Source="{Binding Thumbnail}"
+                                   Stretch="Uniform"
+                                   Loaded="OnThumbnailLoaded" />
+                            <TextBlock Margin="4"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="11"
+                                       Text="{Binding ThumbnailMessage}"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       Foreground="{StaticResource TextTertiaryBrush}"
+                                       Visibility="{Binding ShowThumbnailMessage, Converter={StaticResource BoolToVisibility}}" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Margin="0,0,0,6" Orientation="Horizontal">
+                            <Border Style="{StaticResource TypePillStyle}">
+                                <TextBlock FontSize="11" Text="{Binding TypeLabel}" />
+                            </Border>
+                            <Border Margin="6,0,0,0"
+                                    Style="{StaticResource PinPillStyle}"
+                                    Visibility="{Binding IsPinned, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock FontSize="11" Text="已置顶" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock MaxHeight="60"
+                                   FontSize="13"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   LineHeight="20"
+                                   LineStackingStrategy="BlockLineHeight"
+                                   Text="{Binding TextPreview}"
+                                   TextTrimming="CharacterEllipsis"
+                                   TextWrapping="Wrap"
+                                   Visibility="{Binding IsText, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock.ToolTip>
+                                <ToolTip MaxWidth="600">
+                                    <TextBlock Text="{Binding TextToolTip}" TextWrapping="Wrap" />
+                                </ToolTip>
+                            </TextBlock.ToolTip>
+                        </TextBlock>
+
+                        <TextBlock FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   Text="{Binding ImageDimensions}"
+                                   Visibility="{Binding IsImage, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2"
+                                Margin="16,0,0,0"
+                                VerticalAlignment="Center">
+                        <TextBlock HorizontalAlignment="Right"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextTertiaryBrush}"
+                                   Text="{Binding TimeText}" />
+                        <StackPanel Margin="0,10,0,0"
+                                    HorizontalAlignment="Right"
+                                    Orientation="Horizontal">
+                            <Button Width="56"
+                                    Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Content="复制"
+                                    Style="{StaticResource PrimaryButtonStyle}" />
+                            <Button MinWidth="72"
+                                    Margin="8,0,0,0"
+                                    Command="{Binding DataContext.TogglePinCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Content="{Binding PinActionText}"
+                                    Style="{StaticResource SecondaryButtonStyle}" />
+                            <Button Width="56"
+                                    Margin="8,0,0,0"
+                                    Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Content="删除"
+                                    Style="{StaticResource DangerButtonStyle}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border Background="{StaticResource PageBackgroundBrush}"
+            BorderBrush="#E3E6EB"
+            BorderThickness="1"
+            CornerRadius="8">
+        <Grid Margin="24,20,24,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Width="40" Height="40" CornerRadius="12">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#4C8DFF" />
+                        <GradientStop Offset="1" Color="#2F6FED" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="19"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Text="L" />
+            </Border>
+
+            <StackPanel Grid.Column="1"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center">
+                <TextBlock FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           Text="轻剪 LiteClip" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <Button AutomationProperties.Name="最小化"
+                        Click="OnMinimizeClick"
+                        Style="{StaticResource CaptionButtonStyle}"
+                        ToolTip="最小化"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE921;" />
+                </Button>
+                <Button AutomationProperties.Name="最大化"
+                        Click="OnMaximizeClick"
+                        Style="{StaticResource CaptionButtonStyle}"
+                        ToolTip="最大化 / 还原"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <TextBlock x:Name="MaximizeGlyph"
+                               FontFamily="Segoe MDL2 Assets"
+                               FontSize="10"
+                               Text="&#xE922;" />
+                </Button>
+                <Button AutomationProperties.Name="关闭"
+                        Click="OnCloseClick"
+                        Style="{StaticResource CaptionCloseButtonStyle}"
+                        ToolTip="关闭"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="10" Text="&#xE8BB;" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,0,0,14"
+                Padding="14,12"
+                Style="{StaticResource SurfaceCardStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Margin="0,0,8,0"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Text="类型" />
+                    <ComboBox Width="104"
+                              ItemsSource="{Binding FilterOptions}"
+                              SelectedItem="{Binding SelectedFilter}"
+                              Style="{StaticResource FilterComboBoxStyle}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Margin="18,0,8,0"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Text="时间" />
+                    <ComboBox Width="118"
+                              ItemsSource="{Binding TimeFilterOptions}"
+                              SelectedItem="{Binding SelectedTimeFilter}"
+                              Style="{StaticResource FilterComboBoxStyle}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Margin="0,0,8,0"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondaryBrush}"
+                               Text="搜索" />
+                    <Grid Width="250">
+                        <TextBox Style="{StaticResource SearchTextBoxStyle}"
+                                 Text="{Binding SearchKeyword, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="11,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   Foreground="#B0B4BA"
+                                   IsHitTestVisible="False"
+                                   Text="输入关键字搜索文本"
+                                   Visibility="{Binding IsSearchEmpty, Converter={StaticResource BoolToVisibility}}" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <ListBox Padding="0"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ItemContainerStyle="{StaticResource RecordItemContainerStyle}"
+                     ItemsSource="{Binding Records}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.IsVirtualizing="True"
+                     VirtualizingPanel.VirtualizationMode="Standard" />
+
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsHitTestVisible="False"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}">
+                <Border Width="56"
+                        Height="56"
+                        HorizontalAlignment="Center"
+                        Background="{StaticResource PrimarySoftBrush}"
+                        CornerRadius="28">
+                    <Viewbox Width="26" Height="26">
+                        <Canvas Width="24" Height="24">
+                            <Path Data="M4,5 H9 M4,9 H20 M4,13 H20 M4,17 H15"
+                                  Stroke="{StaticResource PrimaryBrush}"
+                                  StrokeEndLineCap="Round"
+                                  StrokeStartLineCap="Round"
+                                  StrokeThickness="2" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+
+                <TextBlock MaxWidth="380"
+                           Margin="0,14,0,0"
+                           FontSize="13"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Text="{Binding EmptyMessage}"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="3"
+                    Margin="0,6,0,0"
+                    Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVisibility}}">
+            <Border Height="1" Background="{StaticResource BorderBrush}" />
+            <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                <Ellipse Width="7"
+                         Height="7"
+                         VerticalAlignment="Center">
+                    <Ellipse.Style>
+                        <Style TargetType="Ellipse">
+                            <Setter Property="Fill" Value="#9AA0A6" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                    <Setter Property="Fill" Value="{StaticResource DangerBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Ellipse.Style>
+                </Ellipse>
+                <TextBlock Margin="7,0,0,0"
+                           FontSize="12"
+                           Text="{Binding StatusMessage}"
+                           TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding StatusIsError}" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </StackPanel>
+        </StackPanel>
+        </Grid>
+    </Border>
+</Window>
