@@ -109,6 +109,8 @@
 | E-07 | `docs/evidence/E-07-paint.png` | 图片复制后粘贴到画图，尺寸 480×270 |
 | E-07 | `docs/evidence/E-07-word.png` | 图片复制后粘贴到 Word，完整 480×270 |
 | E-08 | `docs/evidence/E-08-search.png` | 关键字搜索只显示命中的文本记录 |
+| E-08 | `docs/evidence/E-08-filter-type.png` | 类型筛选“图片”：4 条记录中只显示图片 |
+| E-08 | `docs/evidence/E-08-filter-time.png` | 时间筛选“今天”：排除 10 天前与 40 天前的文本，仅保留今天 2 条 |
 | E-09 | `docs/evidence/E-09-oversized.png` | 超过 20 MiB 图片被跳过并提示 |
 | E-09 | `docs/evidence/E-09-missing.png` | 图片文件缺失时的占位提示 |
 | E-09 | `docs/evidence/E-09-delete.png` | 删除图片记录后的列表 |
@@ -116,9 +118,13 @@
 | E-11 | `docs/evidence/E-11-capacity.png` | 容量测试后列表与置顶记录 |
 | E-11 | `docs/evidence/E-11-capacity.txt` | 数据库计数：TOTAL=201、UNPINNED=200、PINNED=1 |
 | E-12 | `docs/evidence/E-12-tray.png` | 右下角托盘中的 L 图标 |
+| E-12 | `docs/evidence/E-12-tray-restore.png` | 关闭到托盘后双击托盘图标，窗口恢复显示 |
 | E-13 | `docs/evidence/E-13-installer.png` | 安装向导 |
+| E-13 | `docs/evidence/E-13-install-dir.png` | 安装目录 %LOCALAPPDATA%\Programs\LiteClip 中的文件 |
+| E-13 | `docs/evidence/E-13-uninstall.png` | 卸载确认对话框 |
+| E-15 | `docs/evidence/E-15-gitee.png` | Gitee 仓库页面：分支 main、最新提交、文件列表 |
 
-尚未归档的截图：类型/时间筛选、托盘恢复、安装目录/卸载、Git 提交记录。
+截图已覆盖主要功能与交付记录。仍未实测：Windows 10、双开实例、特殊字符/空白输入、清理失败界面提示。
 
 ## 七、个人总结
 
@@ -149,10 +155,10 @@ AI 在以下工作中提供了实际帮助：
 | --- | --- |
 | Gitee 链接 | https://gitee.com/cpc1513/lite-clip.git |
 | 默认分支 | main |
-| 最终提交编号 | 以远程 `v1.0.2` 标签指向的提交为准 |
-| 版本标签 | v1.0.2（v1.0.0、v1.0.1 为历史交付标签，未覆盖） |
+| 最终提交编号 | 以远程 `v1.0.3` 标签指向的提交为准 |
+| 版本标签 | v1.0.3（v1.0.0～v1.0.2 为历史交付标签，未覆盖） |
 | 安装包 | `dist/LiteClip-Setup-1.0.0.exe` |
-| 演示截图 | `docs/evidence/` 下 E-06～E-13 |
+| 演示截图 | `docs/evidence/` 下 E-01～E-15 |
 | 学号 / 姓名 / 班级 | 20253362 / 蔡沛辰 / 2520 |
 
-说明：本地仓库在最终交付阶段初始化；v1.0.0 为首次提交与推送标签，v1.0.1 补充运行截图，v1.0.2 补充 TRAE 与模型用量截图，均未强制覆盖旧标签。提交编号在推送后以远程标签为准，未在缺少证据时编造提交号。
+说明：本地仓库在最终交付阶段初始化；v1.0.0 为首次提交与推送标签，v1.0.1 补充运行截图，v1.0.2 补充 TRAE 与模型用量截图，v1.0.3 补充筛选、托盘、安装与 Gitee 截图并修正文档编码，均未强制覆盖旧标签。提交编号在推送后以远程标签为准，未在缺少证据时编造提交号。
